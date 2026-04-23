@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>False Friends Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: #2c2c3e;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #00d4ff;
+    }
+
+    .question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #00d4ff;
+      color: black;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00aacc;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>False Friends 🎮</h1>
+  <div id="quiz"></div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    word: "Actually",
+    sentence: "I actually enjoyed the movie.",
+    options: ["Atualmente", "Na verdade", "Eventualmente", "Ativamente"],
+    answer: 1
+  },
+  {
+    word: "Pretend",
+    sentence: "He pretended to be sick.",
+    options: ["Pretender", "Fingir", "Planejar", "Querer"],
+    answer: 1
+  },
+  {
+    word: "Push",
+    sentence: "Push the door to open.",
+    options: ["Puxar", "Empurrar", "Segurar", "Bater"],
+    answer: 1
+  },
+  {
+    word: "Library",
+    sentence: "She is studying in the library.",
+    options: ["Livraria", "Biblioteca", "Escola", "Arquivo"],
+    answer: 1
+  },
+  {
+    word: "Parents",
+    sentence: "My parents are very kind.",
+    options: ["Parentes", "Pais", "Amigos", "Avós"],
+    answer: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = questions[current];
+  const quizDiv = document.getElementById("quiz");
+
+  quizDiv.innerHTML = `
+    <div class="question">
+      <strong>${q.word}</strong><br>
+      "${q.sentence}"
+    </div>
+    ${q.options.map((opt, i) => `
+      <button onclick="checkAnswer(${i})">${opt}</button>
+    `).join("")}
+  `;
+}
+
+function checkAnswer(selected) {
+  const correct = questions[current].answer;
+  const result = document.getElementById("result");
+
+  if (selected === correct) {
+    score++;
+    result.innerHTML = "✅ Correct!";
+  } else {
+    result.innerHTML = "❌ Wrong!";
+  }
+
+  current++;
+
+  setTimeout(() => {
+    result.innerHTML = "";
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      showFinal();
+    }
+  }, 1000);
+}
+
+function showFinal() {
+  document.getElementById("quiz").innerHTML = `
+    <h2>Game Over!</h2>
+    <p>Your score: ${score} / ${questions.length}</p>
+    <button onclick="restart()">Play Again</button>
+  `;
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
